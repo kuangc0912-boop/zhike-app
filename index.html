@@ -31,8 +31,46 @@
 
   <title>知客 · 保險業務工作台</title>
   <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#134E4A">
+  <style>
+    html, body { margin: 0; background: #F4F3EE; }
+    /* 載入中畫面：程式下載完、第一個畫面出來前先顯示，不再是一片白。 */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #F4F3EE; color: #134E4A;
+      font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      transition: opacity .35s ease;
+    }
+    #splash.done { opacity: 0; pointer-events: none; }
+    #splash img { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 4px 12px rgba(14,59,56,.18); }
+    #splash .name { margin-top: 14px; font-size: 24px; font-weight: 800; letter-spacing: 2px; }
+    #splash .bar { margin-top: 22px; width: 140px; height: 4px; border-radius: 4px; background: #E2EFEA; overflow: hidden; }
+    #splash .bar::after {
+      content: ""; display: block; width: 40%; height: 100%; border-radius: 4px; background: #134E4A;
+      animation: zk-load 1.2s ease-in-out infinite;
+    }
+    @keyframes zk-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    #splash .hint { margin-top: 14px; font-size: 13px; color: #66716D; }
+    #splash-slow { margin: 22px 28px 0; max-width: 320px; text-align: center; font-size: 13px; line-height: 1.7; color: #66716D; }
+    #splash-slow button {
+      margin-top: 10px; padding: 10px 22px; border: 0; border-radius: 12px;
+      background: #134E4A; color: #fff; font-size: 15px; font-weight: 700;
+    }
+  </style>
 </head>
 <body>
+  <div id="splash">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="name">知客</div>
+    <div class="bar"></div>
+    <div class="hint">載入中…</div>
+    <div id="splash-slow" hidden>
+      載入得比較久，請確認網路。<br>
+      在 LINE 裡打開的話，建議點右上角改用 Safari 或 Chrome 開啟。<br>
+      <button type="button" onclick="location.reload()">重新整理</button>
+    </div>
+  </div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
